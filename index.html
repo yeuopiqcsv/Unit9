@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 9: Human Body Parts — Тренажёр слов</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --ok-border: #86efac;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --err-border: #fca5a5;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .title-group h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .total-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Section Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--text);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .tab-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .tab-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tab-btn.active .tab-meta {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Subgroups */
+    .subgroups {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .subgroups.visible {
+      display: grid;
+    }
+
+    .sub-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      color: var(--muted);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .sub-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+      border-radius: 999px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Training Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.76rem;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .status-pill.learned {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .word-box {
+      text-align: center;
+      padding: 12px 0 20px;
+    }
+
+    .word-en-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .word-en {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .speak-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: border-color 0.15s;
+    }
+
+    .speak-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .word-phonetics {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Choice Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .option-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      font-weight: 500;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    /* Input Form */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .answer-input {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .answer-input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    /* Feedback */
+    .feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+    }
+
+    .feedback.visible {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .feedback.err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .example-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .example-ru {
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .card-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    /* Dictionary List */
+    .dict-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .dict-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dict-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .dict-en {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .dict-ipa {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .dict-ru {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .dict-ex {
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-left: 2px solid var(--border);
+      padding-left: 10px;
+      margin-top: 2px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+      .subgroups.visible {
+        grid-template-columns: 1fr;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .word-en {
+        font-size: 1.55rem;
+      }
+      .input-row {
+        flex-direction: column;
+      }
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .mode-switch {
+        justify-content: space-between;
+      }
+      .mode-btn {
+        flex: 1;
+        text-align: center;
+      }
+      .actions {
+        justify-content: space-between;
+      }
+      .actions .btn-ghost {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-group">
+        <h1>Human Body Parts</h1>
+        <p>Unit 9 — тренажёр медицинской лексики</p>
+      </div>
+      <div class="total-badge" id="totalBadge">Изучено: 0 / 42</div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-section="basic">
+        <span class="tab-name">1. Базовые (синонимы)</span>
+        <span class="tab-meta"><span>Обязательные</span><span id="meta-basic">0/6</span></span>
+      </button>
+      <button class="tab-btn" data-section="advanced">
+        <span class="tab-name">2. Продвинутые</span>
+        <span class="tab-meta"><span>Для техника</span><span id="meta-advanced">0/10</span></span>
+      </button>
+      <button class="tab-btn" data-section="remaining">
+        <span class="tab-name">3. Оставшиеся</span>
+        <span class="tab-meta"><span>2 подгруппы</span><span id="meta-remaining">0/26</span></span>
+      </button>
+    </div>
+
+    <div class="subgroups" id="subgroupsBar">
+      <button class="sub-btn active" data-sub="rem1">3.1 Голова, руки, верх корпуса (<span id="meta-rem1">0/13</span>)</button>
+      <button class="sub-btn" data-sub="rem2">3.2 Низ корпуса и ноги (<span id="meta-rem2">0/13</span>)</button>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-head">
+        <span id="progressLabel">Прогресс раздела</span>
+        <strong id="progressText">0 из 6 (0%)</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="mode-switch">
+        <button class="mode-btn active" data-mode="choice">Выбор ответа</button>
+        <button class="mode-btn" data-mode="input">Ввод перевода</button>
+        <button class="mode-btn" data-mode="dict">Словарь</button>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" id="shuffleBtn">🔀 Перемешать</button>
+        <button class="btn-ghost" id="resetBtn">↺ Сбросить</button>
+      </div>
+    </div>
+
+    <main id="workspace"></main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DATA = {
+      basic: [
+        {
+          id: "b1",
+          en: "chest / thorax",
+          speak: "chest, thorax",
+          ipa: "[tʃest] / ['θɔ:ræks]",
+          read: "чест / со́рэкс",
+          ru: "грудная клетка",
+          accept: ["грудная клетка", "грудь"],
+          exEn: "The lungs and heart are located inside the thorax (chest).",
+          exRu: "Лёгкие и сердце расположены внутри грудной клетки."
+        },
+        {
+          id: "b2",
+          en: "spine / backbone",
+          speak: "spine, backbone",
+          ipa: "[spain] / ['bækbəun]",
+          read: "спайн / бэ́кбоун",
+          ru: "позвоночник",
+          accept: ["позвоночник", "хребет"],
+          exEn: "Good posture protects the spine during long lab hours.",
+          exRu: "Хорошая осанка защищает позвоночник во время долгих часов в лаборатории."
+        },
+        {
+          id: "b3",
+          en: "limb / extremity",
+          speak: "limb, extremity",
+          ipa: "[lim] / [ik'stremiti]",
+          read: "лим / икстре́мити",
+          ru: "конечность",
+          accept: ["конечность"],
+          exEn: "Each limb has bones, muscles, and joints.",
+          exRu: "Каждая конечность состоит из костей, мышц и суставов."
+        },
+        {
+          id: "b4",
+          en: "oral cavity / mouth",
+          speak: "oral cavity, mouth",
+          ipa: "['ɔ:rəl 'kæviti] / [mauθ]",
+          read: "о́рэл кэ́вити / ма́ус",
+          ru: "ротовая полость / рот",
+          accept: ["ротовая полость", "рот", "полость рта"],
+          exEn: "The dentist carefully examined the patient's oral cavity.",
+          exRu: "Стоматолог внимательно осмотрел ротовую полость пациента."
+        },
+        {
+          id: "b5",
+          en: "upper limb / arm",
+          speak: "upper limb, arm",
+          ipa: "['ʌpə lim] / [ɑ:m]",
+          read: "а́пэ лим / ам",
+          ru: "верхняя конечность / рука",
+          accept: ["верхняя конечность", "рука"],
+          exEn: "The upper limb connects the shoulder to the hand.",
+          exRu: "Верхняя конечность соединяет плечо с кистью."
+        },
+        {
+          id: "b6",
+          en: "lower limb / leg",
+          speak: "lower limb, leg",
+          ipa: "['ləuə lim] / [leg]",
+          read: "ло́уэ лим / лег",
+          ru: "нижняя конечность / нога",
+          accept: ["нижняя конечность", "нога", "голень"],
+          exEn: "Strong muscles in the lower limb support body weight.",
+          exRu: "Сильные мышцы нижней конечности поддерживают вес тела."
+        }
+      ],
+      advanced: [
+        {
+          id: "a1",
+          en: "jaw",
+          ipa: "[dʒɔ:]",
+          read: "джо",
+          ru: "челюсть",
+          accept: ["челюсть"],
+          exEn: "We scanned both the upper and lower jaw models.",
+          exRu: "Мы отсканировали модели верхней и нижней челюсти."
+        },
+        {
+          id: "a2",
+          en: "teeth",
+          ipa: "[ti:θ]",
+          read: "тис",
+          ru: "зубы",
+          accept: ["зубы"],
+          exEn: "Artificial teeth must match the patient's natural shade.",
+          exRu: "Искусственные зубы должны совпадать с естественным оттенком зубов пациента."
+        },
+        {
+          id: "a3",
+          en: "tongue",
+          ipa: "[tʌŋ]",
+          read: "тан",
+          ru: "язык",
+          accept: ["язык"],
+          exEn: "The denture base should leave enough space for the tongue.",
+          exRu: "Базис протеза должен оставлять достаточно места для языка."
+        },
+        {
+          id: "a4",
+          en: "cheek",
+          ipa: "[tʃi:k]",
+          read: "чик",
+          ru: "щека",
+          accept: ["щека"],
+          exEn: "The buccal surface of a tooth faces the cheek.",
+          exRu: "Щёчная поверхность зуба обращена к щеке."
+        },
+        {
+          id: "a5",
+          en: "chin",
+          ipa: "[tʃin]",
+          read: "чин",
+          ru: "подбородок",
+          accept: ["подбородок"],
+          exEn: "The vertical dimension of occlusion affects the position of the chin.",
+          exRu: "Высота прикуса влияет на положение подбородка."
+        },
+        {
+          id: "a6",
+          en: "forehead",
+          ipa: "['fɔrid]",
+          read: "фо́рид / фо́хед",
+          ru: "лоб",
+          accept: ["лоб"],
+          exEn: "Facial proportions are measured from the forehead to the chin.",
+          exRu: "Пропорции лица измеряются от лба до подбородка."
+        },
+        {
+          id: "a7",
+          en: "neck",
+          ipa: "[nek]",
+          read: "нек",
+          ru: "шея (шейка зуба)",
+          accept: ["шея", "шейка", "шейка зуба"],
+          exEn: "Keep your neck straight while modeling wax crowns.",
+          exRu: "Держи шею прямо при моделировании восковых коронок."
+        },
+        {
+          id: "a8",
+          en: "wrist",
+          ipa: "[rist]",
+          read: "рист",
+          ru: "запястье",
+          accept: ["запястье"],
+          exEn: "Precise wrist control is essential when carving gypsum.",
+          exRu: "Точный контроль запястья необходим при обработке гипса."
+        },
+        {
+          id: "a9",
+          en: "forearm",
+          ipa: "['fɔ:r'ɑ:m]",
+          read: "фо́ра́м",
+          ru: "предплечье",
+          accept: ["предплечье"],
+          exEn: "Rest your forearm on the bench for better hand stability.",
+          exRu: "Опирайся предплечьем на стол для лучшей стабильности рук."
+        },
+        {
+          id: "a10",
+          en: "low back",
+          ipa: "[ləu bæk]",
+          read: "ло́у бэк",
+          ru: "поясница",
+          accept: ["поясница", "нижняя часть спины"],
+          exEn: "An ergonomic chair reduces strain on the low back.",
+          exRu: "Эргономичный стул снижает нагрузку на поясницу."
+        }
+      ],
+      rem1: [
+        {
+          id: "r1",
+          en: "head",
+          ipa: "[hed]",
+          read: "хед",
+          ru: "голова",
+          accept: ["голова"],
+          exEn: "The skull protects the brain inside the head.",
+          exRu: "Череп защищает мозг внутри головы."
+        },
+        {
+          id: "r2",
+          en: "face",
+          ipa: "[feis]",
+          read: "фейс",
+          ru: "лицо",
+          accept: ["лицо"],
+          exEn: "Prosthetics restore both function and the symmetry of the face.",
+          exRu: "Протезирование восстанавливает функцию и симметрию лица."
+        },
+        {
+          id: "r3",
+          en: "eye",
+          ipa: "[ai]",
+          read: "ай",
+          ru: "глаз",
+          accept: ["глаз"],
+          exEn: "Wear safety glasses to protect your eye from gypsum dust.",
+          exRu: "Надевай защитные очки, чтобы защитить глаза от гипсовой пыли."
+        },
+        {
+          id: "r4",
+          en: "ear",
+          ipa: "[iə]",
+          read: "и́э",
+          ru: "ухо",
+          accept: ["ухо"],
+          exEn: "The jaw joint is located just in front of the ear.",
+          exRu: "Височно-нижнечелюстной сустав расположен прямо перед ухом."
+        },
+        {
+          id: "r5",
+          en: "nose",
+          ipa: "[nəuz]",
+          read: "но́уз",
+          ru: "нос",
+          accept: ["нос"],
+          exEn: "The midline of the teeth should align with the center of the nose.",
+          exRu: "Центральная линия зубов должна совпадать с центром носа."
+        },
+        {
+          id: "r6",
+          en: "shoulder",
+          ipa: "['ʃəuldə]",
+          read: "шо́улдэ",
+          ru: "плечо (сустав / надплечье)",
+          accept: ["плечо", "надплечье"],
+          exEn: "Relax your shoulder to avoid tension during fine work.",
+          exRu: "Расслабь плечо, чтобы избежать напряжения при тонкой работе."
+        },
+        {
+          id: "r7",
+          en: "upper arm",
+          ipa: "[ʌpə(r)' ɑ:m]",
+          read: "а́пэ а́м",
+          ru: "плечо, верхняя часть руки",
+          accept: ["верхняя часть руки", "плечо"],
+          exEn: "The biceps is the main muscle on the front of the upper arm.",
+          exRu: "Бицепс — главная мышца на передней стороне верхней части руки."
+        },
+        {
+          id: "r8",
+          en: "elbow",
+          ipa: "['elbəu]",
+          read: "э́лбоу",
+          ru: "локоть",
+          accept: ["локоть"],
+          exEn: "Bend your elbow at a 90-degree angle at the workbench.",
+          exRu: "Сгибай локоть под углом 90 градусов за рабочим столом."
+        },
+        {
+          id: "r9",
+          en: "hand",
+          ipa: "[hænd]",
+          read: "хэнд",
+          ru: "кисть руки",
+          accept: ["кисть руки", "кисть", "рука"],
+          exEn: "Wash each hand thoroughly after working with lab materials.",
+          exRu: "Тщательно мой руки после работы с лабораторными материалами."
+        },
+        {
+          id: "r10",
+          en: "finger",
+          ipa: "['fiŋgə]",
+          read: "фи́нгэ",
+          ru: "палец руки",
+          accept: ["палец руки", "палец"],
+          exEn: "Use your index finger to check the smoothness of the wax.",
+          exRu: "Используй указательный палец, чтобы проверить гладкость воска."
+        },
+        {
+          id: "r11",
+          en: "breast",
+          ipa: "[brest]",
+          read: "брест",
+          ru: "грудь",
+          accept: ["грудь"],
+          exEn: "The breastbone lies in the center of the chest.",
+          exRu: "Грудина расположена в центре грудной клетки."
+        },
+        {
+          id: "r12",
+          en: "ribcage",
+          ipa: "[rib keidʒ]",
+          read: "риб кейдж",
+          ru: "рёберная клетка",
+          accept: ["реберная клетка"],
+          exEn: "The ribcage expands when you take a deep breath.",
+          exRu: "Рёберная клетка расширяется при глубоком вдохе."
+        },
+        {
+          id: "r13",
+          en: "back",
+          ipa: "[bæk]",
+          read: "бэк",
+          ru: "спина",
+          accept: ["спина"],
+          exEn: "Regular stretching helps prevent pain in the back.",
+          exRu: "Регулярная растяжка помогает предотвратить боль в спине."
+        }
+      ],
+      rem2: [
+        {
+          id: "r14",
+          en: "trunk",
+          ipa: "[trʌŋk]",
+          read: "транк",
+          ru: "туловище",
+          accept: ["туловище", "корпус"],
+          exEn: "The trunk is the central part of the human body.",
+          exRu: "Туловище — центральная часть человеческого тела."
+        },
+        {
+          id: "r15",
+          en: "abdomen",
+          ipa: "['æbdəmən]",
+          read: "э́бдэмэн",
+          ru: "живот, брюшная полость",
+          accept: ["живот", "брюшная полость"],
+          exEn: "The stomach and intestines are located in the abdomen.",
+          exRu: "Желудок и кишечник находятся в брюшной полости."
+        },
+        {
+          id: "r16",
+          en: "buttocks",
+          ipa: "['bʌtəks]",
+          read: "ба́тэкс",
+          ru: "ягодицы",
+          accept: ["ягодицы"],
+          exEn: "The gluteal muscles form the buttocks.",
+          exRu: "Ягодичные мышцы формируют ягодицы."
+        },
+        {
+          id: "r17",
+          en: "hip",
+          ipa: "[hip]",
+          read: "хип",
+          ru: "бедро (тазобедренная область)",
+          accept: ["бедро", "тазобедренная область"],
+          exEn: "The hip joint allows a wide range of leg movement.",
+          exRu: "Тазобедренный сустав обеспечивает широкий диапазон движений ноги."
+        },
+        {
+          id: "r18",
+          en: "thigh",
+          ipa: "[θai]",
+          read: "сай",
+          ru: "бедро (от таза до колена)",
+          accept: ["бедро"],
+          exEn: "The femur is the longest bone in the thigh.",
+          exRu: "Бедренная кость — самая длинная кость в бедре."
+        },
+        {
+          id: "r19",
+          en: "knee",
+          ipa: "[ni:]",
+          read: "ни",
+          ru: "колено",
+          accept: ["колено"],
+          exEn: "He injured his knee during a heavy leg workout.",
+          exRu: "Он повредил колено во время тяжёлой тренировки ног."
+        },
+        {
+          id: "r20",
+          en: "lower leg",
+          ipa: "['ləuə leg]",
+          read: "ло́уэ лег",
+          ru: "голень",
+          accept: ["голень"],
+          exEn: "The lower leg extends from the knee to the ankle.",
+          exRu: "Голень тянется от колена до голеностопа."
+        },
+        {
+          id: "r21",
+          en: "calf",
+          ipa: "[kɑ:f]",
+          read: "каф",
+          ru: "икра (ноги)",
+          accept: ["икра", "икра ноги"],
+          exEn: "Running uphill works the calf muscles hard.",
+          exRu: "Бег в гору сильно нагружает икроножные мышцы."
+        },
+        {
+          id: "r22",
+          en: "ankle",
+          ipa: "['æŋk(ə)l]",
+          read: "э́нкл",
+          ru: "голеностоп, щиколотка",
+          accept: ["голеностоп", "щиколотка", "лодыжка"],
+          exEn: "She twisted her ankle while stepping off the curb.",
+          exRu: "Она подвернула щиколотку, сходя с бордюра."
+        },
+        {
+          id: "r23",
+          en: "foot",
+          ipa: "[fut]",
+          read: "фут",
+          ru: "стопа",
+          accept: ["стопа", "ступня"],
+          exEn: "There are 26 bones in a single human foot.",
+          exRu: "В одной человеческой стопе 26 костей."
+        },
+        {
+          id: "r24",
+          en: "heel",
+          ipa: "[hi:l]",
+          read: "хил",
+          ru: "пятка",
+          accept: ["пятка"],
+          exEn: "Keep your heel flat on the floor when squatting.",
+          exRu: "Держи пятку плотно прижатой к полу во время приседаний."
+        },
+        {
+          id: "r25",
+          en: "sole",
+          ipa: "[səul]",
+          read: "со́ул",
+          ru: "стопа (подошва)",
+          accept: ["подошва", "стопа"],
+          exEn: "The skin on the sole of the foot is thicker than on the arm.",
+          exRu: "Кожа на подошве стопы толще, чем на руке."
+        },
+        {
+          id: "r26",
+          en: "toe",
+          ipa: "[təu]",
+          read: "то́у",
+          ru: "палец ноги",
+          accept: ["палец ноги"],
+          exEn: "The big toe helps maintain balance while walking.",
+          exRu: "Большой палец ноги помогает сохранять равновесие при ходьбе."
+        }
+      ]
+    };
+
+    const ALL_WORDS = [...DATA.basic, ...DATA.advanced, ...DATA.rem1, ...DATA.rem2];
+    const STORAGE_KEY = "unit9_body_vocab_mastered_v1";
+
+    let state = {
+      section: "basic",     // basic | advanced | remaining
+      sub: "rem1",          // rem1 | rem2
+      mode: "choice",       // choice | input | dict
+      decks: {
+        basic: [...DATA.basic],
+        advanced: [...DATA.advanced],
+        rem1: [...DATA.rem1],
+        rem2: [...DATA.rem2]
+      },
+      index: { basic: 0, advanced: 0, rem1: 0, rem2: 0 },
+      answered: false,
+      mastered: loadMastered()
+    };
+
+    function loadMastered() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveMastered() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.mastered]));
+      } catch {}
+    }
+
+    function activeKey() {
+      return state.section === "remaining" ? state.sub : state.section;
+    }
+
+    function activeDeck() {
+      return state.decks[activeKey()];
+    }
+
+    function normalize(str) {
+      return str
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/[.,!?;:()\/\-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function speakWord(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Озвучка не поддерживается браузером");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-GB";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildOptions(word) {
+      const pool = ALL_WORDS.filter(
+        w => w.id !== word.id && normalize(w.ru) !== normalize(word.ru)
+      );
+      const distractors = [];
+      const usedRu = new Set([normalize(word.ru)]);
+      for (const item of shuffleArray(pool)) {
+        const norm = normalize(item.ru);
+        if (!usedRu.has(norm)) {
+          usedRu.add(norm);
+          distractors.push(item);
+        }
+        if (distractors.length === 3) break;
+      }
+      return shuffleArray([word, ...distractors]);
+    }
+
+    function countMastered(list) {
+      return list.filter(w => state.mastered.has(w.id)).length;
+    }
+
+    function updateProgressUI() {
+      const mBasic = countMastered(DATA.basic);
+      const mAdv = countMastered(DATA.advanced);
+      const mRem1 = countMastered(DATA.rem1);
+      const mRem2 = countMastered(DATA.rem2);
+      const mRem = mRem1 + mRem2;
+      const mTotal = mBasic + mAdv + mRem;
+
+      document.getElementById("totalBadge").textContent = `Изучено: ${mTotal} / ${ALL_WORDS.length}`;
+      document.getElementById("meta-basic").textContent = `${mBasic}/${DATA.basic.length}`;
+      document.getElementById("meta-advanced").textContent = `${mAdv}/${DATA.advanced.length}`;
+      document.getElementById("meta-remaining").textContent = `${mRem}/${DATA.rem1.length + DATA.rem2.length}`;
+      document.getElementById("meta-rem1").textContent = `${mRem1}/${DATA.rem1.length}`;
+      document.getElementById("meta-rem2").textContent = `${mRem2}/${DATA.rem2.length}`;
+
+      const deck = activeDeck();
+      const done = countMastered(deck);
+      const pct = Math.round((done / deck.length) * 100);
+
+      const labels = {
+        basic: "Раздел 1: Базовые слова (синонимы)",
+        advanced: "Раздел 2: Продвинутые слова",
+        rem1: "Подгруппа 3.1: Голова, руки, верх корпуса",
+        rem2: "Подгруппа 3.2: Низ корпуса и ноги"
+      };
+
+      document.getElementById("progressLabel").textContent = labels[activeKey()];
+      document.getElementById("progressText").textContent = `${done} из ${deck.length} (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function render() {
+      updateProgressUI();
+      document.getElementById("subgroupsBar").classList.toggle("visible", state.section === "remaining");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.section === state.section);
+      });
+      document.querySelectorAll(".sub-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sub === state.sub);
+      });
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === state.mode);
+      });
+
+      const workspace = document.getElementById("workspace");
+      if (state.mode === "dict") {
+        renderDictionary(workspace);
+      } else {
+        renderTrainer(workspace);
+      }
+    }
+
+    function renderTrainer(container) {
+      const key = activeKey();
+      const deck = activeDeck();
+      const idx = state.index[key];
+      const word = deck[idx];
+      const isLearned = state.mastered.has(word.id);
+      state.answered = false;
+
+      let interactionHTML = "";
+      if (state.mode === "choice") {
+        const options = buildOptions(word);
+        interactionHTML = `
+          <div class="options-grid" id="optionsGrid">
+            ${options
+              .map(
+                opt => `
+                <button class="option-btn" data-id="${opt.id}">
+                  ${opt.ru}
+                </button>`
+              )
+              .join("")}
+          </div>
+        `;
+      } else {
+        interactionHTML = `
+          <form class="input-row" id="inputForm">
+            <input
+              type="text"
+              class="answer-input"
+              id="answerInput"
+              placeholder="Введите перевод на русском..."
+              autocomplete="off"
+              autofocus
+            />
+            <button type="submit" class="btn-primary" id="checkBtn">Проверить</button>
+          </form>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-top">
+            <span>Слово ${idx + 1} из ${deck.length}</span>
+            <span class="status-pill ${isLearned ? "learned" : ""}" id="statusPill">
+              ${isLearned ? "✓ Изучено" : "Не изучено"}
+            </span>
+          </div>
+
+          <div class="word-box">
+            <div class="word-en-row">
+              <div class="word-en">${word.en}</div>
+              <button class="speak-btn" id="speakBtn" title="Произнести">🔊</button>
+            </div>
+            <div class="word-phonetics">${word.ipa} · ${word.read}</div>
+          </div>
+
+          ${interactionHTML}
+
+          <div class="feedback" id="feedbackBox">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <div id="feedbackBody"></div>
+            <div class="example-box">
+              <div><strong>Пример:</strong> ${word.exEn}</div>
+              <div class="example-ru">${word.exRu}</div>
+            </div>
+          </div>
+
+          <div class="card-nav">
+            <button class="btn-ghost" id="prevBtn">← Назад</button>
+            <button class="btn-primary" id="nextBtn">Далее →</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("speakBtn").addEventListener("click", () => {
+        speakWord(word.speak || word.en);
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => moveStep(-1));
+      document.getElementById("nextBtn").addEventListener("click", () => moveStep(1));
+
+      if (state.mode === "choice") {
+        const buttons = container.querySelectorAll(".option-btn");
+        buttons.forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (state.answered) return;
+            const correct = btn.dataset.id === word.id;
+            buttons.forEach(b => {
+              b.disabled = true;
+              if (b.dataset.id === word.id) b.classList.add("correct");
+            });
+            if (!correct) btn.classList.add("wrong");
+            finishAnswer(word, correct);
+          });
+        });
+      } else {
+        const form = document.getElementById("inputForm");
+        const input = document.getElementById("answerInput");
+        const checkBtn = document.getElementById("checkBtn");
+
+        form.addEventListener("submit", e => {
+          e.preventDefault();
+          if (state.answered) {
+            moveStep(1);
+            return;
+          }
+          const userVal = normalize(input.value);
+          if (!userVal) return;
+
+          const validAnswers = [normalize(word.ru), ...word.accept.map(normalize)];
+          const correct = validAnswers.some(ans => ans === userVal);
+
+          input.disabled = true;
+          checkBtn.disabled = true;
+          finishAnswer(word, correct);
+          document.getElementById("nextBtn").focus();
+        });
+      }
+    }
+
+    function finishAnswer(word, correct) {
+      state.answered = true;
+      const box = document.getElementById("feedbackBox");
+      const title = document.getElementById("feedbackTitle");
+      const body = document.getElementById("feedbackBody");
+
+      box.classList.add("visible", correct ? "ok" : "err");
+      if (correct) {
+        title.textContent = "Правильно!";
+        body.textContent = `${word.en} — ${word.ru}`;
+        state.mastered.add(word.id);
+        saveMastered();
+        updateProgressUI();
+        const pill = document.getElementById("statusPill");
+        if (pill) {
+          pill.classList.add("learned");
+          pill.textContent = "✓ Изучено";
+        }
+      } else {
+        title.textContent = "Неправильно";
+        body.textContent = `Правильный перевод: ${word.ru}`;
+      }
+    }
+
+    function moveStep(delta) {
+      const key = activeKey();
+      const len = activeDeck().length;
+      state.index[key] = (state.index[key] + delta + len) % len;
+      render();
+    }
+
+    function renderDictionary(container) {
+      const deck = activeDeck();
+      container.innerHTML = `
+        <div class="dict-list">
+          ${deck
+            .map(w => {
+              const learned = state.mastered.has(w.id);
+              return `
+                <div class="dict-item">
+                  <div class="dict-head">
+                    <div>
+                      <div class="dict-en">${w.en}</div>
+                      <div class="dict-ipa">${w.ipa} · ${w.read}</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <button class="speak-btn" data-speak="${(w.speak || w.en).replace(/"/g, "&quot;")}" title="Произнести">🔊</button>
+                      <span class="status-pill ${learned ? "learned" : ""}">${learned ? "✓" : "•"}</span>
+                    </div>
+                  </div>
+                  <div class="dict-ru">${w.ru}</div>
+                  <div class="dict-ex">
+                    <div>${w.exEn}</div>
+                    <div>${w.exRu}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+
+      container.querySelectorAll(".speak-btn").forEach(btn => {
+        btn.addEventListener("click", () => speakWord(btn.dataset.speak));
+      });
+    }
+
+    // Event bindings
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.section = btn.dataset.section;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".sub-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.sub = btn.dataset.sub;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        render();
+      });
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      const key = activeKey();
+      state.decks[key] = shuffleArray(state.decks[key]);
+      state.index[key] = 0;
+      render();
+      showToast("Слова перемешаны");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const deck = activeDeck();
+      deck.forEach(w => state.mastered.delete(w.id));
+      state.index[activeKey()] = 0;
+      saveMastered();
+      render();
+      showToast("Прогресс текущего блока сброшен");
+    });
+
+    render();
+  </script>
+</body>
+</html>
